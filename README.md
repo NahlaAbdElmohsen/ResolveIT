@@ -64,9 +64,9 @@ The project depeneds mainly on RAG framework and uses these technologies:
 2- Create and activate a virtual environment
 `python -m venv .venv`
 
-# Windows (PowerShell)
+### Windows (PowerShell)
 `.venv\Scripts\Activate.ps1`
-# macOS / Linux
+### macOS / Linux
 `source .venv/bin/activate`
 
 3- To install project dependencies:
@@ -94,7 +94,7 @@ ResolveIT mainly used to answer user inquires about IT technical issues as follo
 
 # 📸 Demo
 
-.
+assest/.
 
 ---
 
