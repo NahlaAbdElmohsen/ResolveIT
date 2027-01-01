@@ -94,7 +94,13 @@ ResolveIT mainly used to answer user inquires about IT technical issues as follo
 
 # 📸 Demo
 
-assest/.
+## APP DEMO (screenshots)
+
+![App Screenshot](assets/project1.png)
+![App Screenshot](assets/project2.png)
+![App Screenshot](assets/project3.png)
+![App Screenshot](assets/project4.png)
+![App Screenshot](assets/project5.png)
 
 ---
 
