@@ -4,66 +4,119 @@
 
 ## 👤 Participant
 
-| Field            | Value                                |
-| ---------------- | ------------------------------------ |
-| Full Name        |                                      |
-| Project Name     |                                      |
-| GitHub Username  |                                      |
-| Challenge Batch  | June–July 2026                       |
-| Training Program | Large Language Models (LLMs) Program |
-| Organization     | [**Edrak for Ai**](https://edrak4ai.com/en)                         |
+| Field            | Value                                          |
+| ---------------- | ---------------------------------------------- |
+| Full Name        | Nahla Mohamed Abdel Mohsen                     |
+| Project Name     | ResolveIT: AI-powered IT Support Assistant     |
+| GitHub Username  | NahlaAbdElmohsen                               |
+| Challenge Batch  | June–July 2026                                 |
+| Training Program | Large Language Models (LLMs) Program           |
+| Organization     | [**Edrak for Ai**](https://edrak4ai.com/en)    |
 
 ---
 
 # 📖 Project Overview
 
-Briefly describe your project.
+ResolveIT is a Retrieval-Augmented Generation (RAG) based application that helps users troubleshoot network and computer problems.
+
+The project has three parts: a RAG engine, a FastAPI backend with two main endpoints (/ask and /ticket), and a Gradio web interface for testing
 
 ---
 
 # ✨ Features
 
-* Feature 1
-* Feature 2
-* Feature 3
+* Safety rules in the prompt: never asks for passwords, never suggests bypassing security or company policy, and ignores instructions hidden inside documents.
+
+* Conversation memory: each chat has a session, and follow-up messages are rewritten into standalone search queries so retrieval stays accurate.
+
+* Support ticket summaries: `/ticket` turns the conversation into a structured summary (title, issue, environment, steps tried, status, priority, recommended next steps) for a human engineer. Tickets are saved to tickets.jsonl.
 
 ---
 
 # 🛠️ Technologies Used
 
-List the technologies, frameworks, and tools used in this project.
+The project depeneds mainly on RAG framework and uses these technologies:
+- Python: 3.13 (64 bit)
+
+- FastAPI and Uvicorn: to build the back-end side of the project (REST API)
+
+- Gradio: to build the front-end (GUI) side of the project
+
+- Pydantic: for request validation and structured ticket output 
+
+- langchain: for document loading, text splitting and prompt templates
+
+- Google Gemini: for the chat model and for embeddings (gemini-embedding-001)
+
+- FAISS: vector database to store documents
+
+- PyPDF: to read pdf documents (knowledge base)
 
 ---
 
 # ⚙️ Installation
 
-Explain how to install and run the project.
+1- Clone the repository:
+`git clone https://github.com/<your-username><your-repo>.git`
+`cd <your-repo>`
+
+
+2- Create and activate a virtual environment
+`python -m venv .venv`
+
+# Windows (PowerShell)
+`.venv\Scripts\Activate.ps1`
+# macOS / Linux
+`source .venv/bin/activate`
+
+3- To install project dependencies:
+`pip install -r requirements.txt`
+
+4- To run the application:
+
+`uvicorn api:app --port 8000`      # terminal 1 (first start builds the index)
+`python gradio_app.py`            # terminal 2 -> open the printed local URL `http://127.0.0.1:7860`.
 
 ---
 
 # 🚀 Usage
 
-Describe how to use the project.
+ResolveIT mainly used to answer user inquires about IT technical issues as follows:
+1- user askes the chatbot a question
+
+2- the chatbot answers based on the knowledge base in the database and mention the source name
+
+3- if the information is insufficient, the chatbot asks a single clarifying question
+
+4- if no source exists in KB for the inquiry, the chatbot mentions that the knowledge base does not cover the issue and offer to open a support ticket for the user
 
 ---
 
 # 📸 Demo
 
-Add screenshots, GIFs, or a demo video.
+.
 
 ---
 
 # 📈 Results
 
-Share your project's outcomes or achievements.
+**A working end-to-end assistant**: PDF knowledge base → retrieval → grounded answer with source citations → escalation to a human engineer.
+
+**Multi-turn conversations work**: the assistant can ask a clarifying question and use the user's reply to find the right document.
+
+**Support tickets** give engineers a structured summary (issue, environment, steps tried, priority, next steps) plus the full transcript.
+
+The vector index is cached on disk, so restarts are fast and the embedding API is not called again unless the PDFs change.
 
 ---
 
 # 🔮 Future Improvements
 
-* Improvement 1
-* Improvement 2
-* Improvement 3
+* Persistent sessions and tickets: store conversations in Redis or a database instead of server memory, so they survive restarts and multiple workers.
+
+* Ticketing integration: send tickets to email, Jira or ServiceNow, and add ticket status tracking.
+
+* Better retrieval: hybrid keyword and vector search, re-ranking, and an evaluation set of real questions to measure accuracy.
 
 ---
 
